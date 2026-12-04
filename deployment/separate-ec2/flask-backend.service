@@ -1,0 +1,15 @@
+[Unit]
+Description=AWS_DishaKumawat Flask Backend (Separate EC2)
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/AWS_DishaKumawat/backend
+EnvironmentFile=/home/ubuntu/AWS_DishaKumawat/backend/.env
+ExecStart=/home/ubuntu/AWS_DishaKumawat/backend/.venv/bin/gunicorn -c /home/ubuntu/AWS_DishaKumawat/backend/gunicorn.conf.py app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

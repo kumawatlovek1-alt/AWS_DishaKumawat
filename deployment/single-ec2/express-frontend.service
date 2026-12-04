@@ -1,0 +1,16 @@
+[Unit]
+Description=AWS_DishaKumawat Express Frontend
+After=network.target flask-backend.service
+Wants=flask-backend.service
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/AWS_DishaKumawat/frontend
+EnvironmentFile=/home/ubuntu/AWS_DishaKumawat/frontend/.env
+ExecStart=/usr/bin/node /home/ubuntu/AWS_DishaKumawat/frontend/server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AWS_DishaKumawat — Full-Stack AWS Deployment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand">AWS_DishaKumawat</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#api-response">API Response</a>
+          <a href="#submit-form">Test Submission</a>
+          <a href="#submissions">Records</a>
+        </nav>
+        <button id="refresh-btn" class="btn-primary" type="button">
+          Refresh Status
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="overview" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Express.js Frontend · Python Flask REST Backend</p>
+          <h1>AWS Cloud Deployment Verification Console</h1>
+          <p class="subtitle">
+            Live status monitor and interactive API client verifying end-to-end communication
+            between the Node.js Express tier and the Python Flask Gunicorn API across EC2 and ECS
+            architectures.
+          </p>
+        </div>
+
+        <div class="status-panel" aria-live="polite">
+          <div class="status-row">
+            <span class="label">Backend Connection</span>
+            <span id="connection-badge" class="status-value status-pending">Checking connection...</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Deployment Mode</span>
+            <span id="deployment-mode" class="mono-value">—</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Frontend Host</span>
+            <span id="frontend-host" class="mono-value">—</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Backend Target</span>
+            <span id="backend-target" class="mono-value">—</span>
+          </div>
+          <div class="status-row">
+            <span class="label">API Roundtrip Latency</span>
+            <span id="api-latency" class="mono-value tabular-nums">—</span>
+          </div>
+        </div>
+      </section>
+
+      <div id="error-banner" class="error-banner hidden" role="alert">
+        <div>
+          <strong>Backend Communication Error:</strong>
+          <span id="error-message">Unable to connect to the Flask API.</span>
+        </div>
+        <button id="retry-btn" class="btn-secondary" type="button">Retry Connection</button>
+      </div>
+
+      <section id="api-response" class="grid-two">
+        <article class="card">
+          <div class="card-header">
+            <h2>GET /api/message</h2>
+            <span id="message-timestamp" class="meta-text tabular-nums">Waiting...</span>
+          </div>
+          <p id="backend-message" class="message-highlight">
+            Fetching response from Flask backend...
+          </p>
+          <pre id="message-json" class="code-box">Loading JSON payload...</pre>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>GET /api/health</h2>
+            <span id="health-uptime" class="meta-text tabular-nums">Uptime: —</span>
+          </div>
+          <dl class="kv-grid">
+            <div>
+              <dt>Service Status</dt>
+              <dd id="health-status">—</dd>
+            </div>
+            <div>
+              <dt>Backend Hostname</dt>
+              <dd id="health-host" class="mono-inline">—</dd>
+            </div>
+            <div>
+              <dt>Environment</dt>
+              <dd id="health-env">—</dd>
+            </div>
+            <div>
+              <dt>Python Runtime</dt>
+              <dd id="health-python" class="mono-inline tabular-nums">—</dd>
+            </div>
+          </dl>
+          <pre id="health-json" class="code-box">Loading health payload...</pre>
+        </article>
+      </section>
+
+      <section id="submit-form" class="grid-two">
+        <article class="card">
+          <div class="card-header">
+            <h2>POST /api/submit</h2>
+            <span class="meta-text">Validate backend write path</span>
+          </div>
+          <form id="submission-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="input-name">Your Name</label>
+              <input
+                id="input-name"
+                name="name"
+                type="text"
+                placeholder="Disha Kumawat"
+                required
+                maxlength="80"
+              />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="input-email">Email (Optional)</label>
+                <input
+                  id="input-email"
+                  name="email"
+                  type="email"
+                  placeholder="disha@example.com"
+                />
+              </div>
+              <div class="field">
+                <label for="input-env">Target Environment</label>
+                <select id="input-env" name="environment">
+                  <option value="local">Local Development</option>
+                  <option value="single-ec2">Task 1: Single EC2</option>
+                  <option value="separate-ec2">Task 2: Separate EC2</option>
+                  <option value="ecs-fargate">Task 3: ECS + ECR + VPC</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="input-message">Verification Note</label>
+              <textarea
+                id="input-message"
+                name="message"
+                rows="3"
+                placeholder="Testing POST submission from Express frontend to Flask backend..."
+                required
+                maxlength="500"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button id="submit-btn" type="submit" class="btn-primary">
+                Send to Flask API
+              </button>
+              <span id="form-feedback" class="form-feedback" role="status"></span>
+            </div>
+          </form>
+        </article>
+
+        <article id="submissions" class="card">
+          <div class="card-header">
+            <h2>Recent Submissions</h2>
+            <span id="submissions-count" class="meta-text tabular-nums">0 records</span>
+          </div>
+          <div id="submissions-list" class="submissions-list">
+            <p class="empty-state">Loading recorded entries...</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>AWS_DishaKumawat · Flask + Express Full-Stack Assignment</span>
+        <span>Express Port 3000 · Flask API Port 5000</span>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
